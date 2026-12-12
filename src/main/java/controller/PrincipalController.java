@@ -1,4 +1,7 @@
 package controller;
+import dao.ClienteDAOimp;
+import dao.EquipoDAOimp;
+import dao.PersistenciaException;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -21,6 +24,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.*;
+import org.example.proyecto_arriendo_de_equipo.App;
 import org.example.proyecto_arriendo_de_equipo.ArriendoService;
 
 import java.io.IOException;
@@ -33,7 +37,7 @@ public class PrincipalController {
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final String TODOS = "Todos";
 
-    private final ArriendoService servicio = new ArriendoService(new EquipoDAOImp(), new ClienteDAOImp());
+    private final ArriendoService servicio = new ArriendoService(new EquipoDAOimp(), new ClienteDAOimp());
 
     private final ObservableList<Equipo> equipos = FXCollections.observableArrayList();
     private FilteredList<Equipo> filtrados;

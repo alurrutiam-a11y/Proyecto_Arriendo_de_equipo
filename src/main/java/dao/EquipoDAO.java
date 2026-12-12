@@ -6,7 +6,7 @@ import model.Equipo;
 import java.util.List;
 
 public interface EquipoDAO {
-    List<Equipo> obtenerTodos() throws PersistenciaExeption;
+    List<Equipo> obtenerTodos() throws PersistenciaException;
     void insertar(Equipo equipo) throws PersistenciaException;
 
 

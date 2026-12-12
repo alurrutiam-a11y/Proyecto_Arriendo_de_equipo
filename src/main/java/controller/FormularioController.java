@@ -1,6 +1,7 @@
 package controller;
 
 
+import dao.PersistenciaException;
 import model.*;
 import org.example.proyecto_arriendo_de_equipo.ArriendoService;
 import javafx.collections.FXCollections;

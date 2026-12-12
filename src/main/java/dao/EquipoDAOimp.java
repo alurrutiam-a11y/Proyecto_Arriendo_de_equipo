@@ -172,13 +172,6 @@ public class EquipoDAOimp implements EquipoDAO {
                 idTipo, EstadoEquipo.DEVUELTO.getId());
     }
 
-    // ---------------------------------------------------------------- apoyo
-
-    /**
-     * Asigna, desde la posición indicada, las 6 columnas de datos propios, en este orden:
-     * megapíxeles, lente, autonomía, alcance, potencia e incluye trípode.
-     * Las columnas que no corresponden al tipo del equipo quedan en NULL.
-     */
     private void asignarDatosPropios(PreparedStatement ps, int desde, Equipo equipo) throws SQLException {
         for (int i = 0; i < 6; i++) {
             ps.setNull(desde + i, i == 1 ? Types.VARCHAR : (i == 5 ? Types.BOOLEAN : Types.INTEGER));

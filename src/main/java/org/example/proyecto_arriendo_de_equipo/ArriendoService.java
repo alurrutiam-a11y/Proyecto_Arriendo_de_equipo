@@ -2,8 +2,10 @@ package org.example.proyecto_arriendo_de_equipo;
 
 import dao.ClienteDAO;
 import dao.EquipoDAO;
+import dao.PersistenciaException;
 import model.Cliente;
 import model.Equipo;
+import dao.PersistenciaException;
 import model.EstadoEquipo;
 
 import java.util.List;
@@ -90,4 +92,4 @@ public class ArriendoService {
     }
 }
 
-}
+
