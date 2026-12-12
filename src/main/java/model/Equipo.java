@@ -112,32 +112,23 @@ public abstract class Equipo implements Asegurable {
         this.cliente = cliente;
     }
 
-    /** @return nombre del tipo: "Cámara", "Dron" o "Iluminación". */
     public abstract String getTipo();
 
-    /** @return identificador del tipo en la tabla tipo_equipo. */
     public abstract int getIdTipo();
 
-    /** @return prefijo del código del tipo (CAM, DRO o ILU). */
     public abstract String getPrefijoCodigo();
-
-    /** @return cantidad máxima de equipos de este tipo que pueden estar sin devolver. */
     public abstract int getCapacidadMaxima();
 
-    /** @return tarifa diaria según la regla propia de cada tipo, en pesos. */
     public abstract double calcularTarifaDiaria();
 
-    /** @return costo de arriendo sin descuento = tarifa diaria × días de arriendo, en pesos. */
     public double calcularCostoBase() {
         return calcularTarifaDiaria() * diasArriendo;
     }
 
-    /** @return porcentaje de descuento vigente (R4): 0,10 si el cliente tiene 3 o más equipos; si no, 0. */
     public double getDescuento() {
         return cliente.tieneDescuento() ? Reglas.R4_PORCENTAJE : 0;
     }
 
-    /** @return costo total de arriendo, con el descuento por cantidad si corresponde, en pesos. */
     public double calcularCostoTotal() {
         return calcularCostoBase() * (1 - getDescuento());
     }
