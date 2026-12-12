@@ -31,19 +31,15 @@ public class FormularioController {
     @FXML private TextField txtModelo;
     @FXML private TextField txtDias;
 
-    // Datos propios de la cámara
     @FXML private TextField txtMegapixeles;
     @FXML private ComboBox<Lente> cbLente;
 
-    // Datos propios del dron
     @FXML private TextField txtAutonomia;
     @FXML private TextField txtAlcance;
 
-    // Datos propios de la iluminación
     @FXML private TextField txtPotencia;
     @FXML private ComboBox<String> cbTripode;
 
-    // Cliente
     @FXML private CheckBox chkClienteNuevo;
     @FXML private ComboBox<Cliente> cbCliente;
     @FXML private TextField txtRut;
@@ -53,7 +49,7 @@ public class FormularioController {
     @FXML private Button btnGuardar;
 
     private ArriendoService servicio;
-    /** Equipo que se está editando; null cuando el formulario registra uno nuevo. */
+
     private Equipo original;
     private boolean guardado;
     private String mensajeResultado = "";
@@ -103,8 +99,6 @@ public class FormularioController {
         return mensajeResultado;
     }
 
-    // ---------------------------------------------------------------- acciones
-
     @FXML
     private void onGuardar() {
         try {
@@ -128,7 +122,6 @@ public class FormularioController {
         cerrar();
     }
 
-    // ---------------------------------------------------------------- apoyo
 
     private void cargarEquipo(Equipo equipo) {
         lblTitulo.setText("Editar equipo " + equipo.getCodigo());
@@ -210,7 +203,6 @@ public class FormularioController {
         return seleccionado;
     }
 
-    /** RF6: solo quedan habilitados los datos propios del tipo elegido. */
     private void actualizarCamposPorTipo() {
         String tipo = cbTipo.getValue();
         boolean esCamara = Camara.TIPO.equals(tipo);

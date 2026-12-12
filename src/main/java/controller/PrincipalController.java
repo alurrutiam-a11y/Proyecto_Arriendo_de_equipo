@@ -75,7 +75,6 @@ public class PrincipalController {
         colSeguro.setCellFactory(col -> celdaMoneda());
         tabla.setPlaceholder(new Label("No hay equipos para mostrar."));
 
-        // I2: cada fila se distingue según el estado del equipo.
         tabla.setRowFactory(tv -> new TableRow<>() {
             @Override
             protected void updateItem(Equipo equipo, boolean vacia) {
@@ -87,7 +86,6 @@ public class PrincipalController {
             }
         });
 
-        // RF3 + I3: la búsqueda en tiempo real se combina con el filtro por tipo.
         filtrados = new FilteredList<>(equipos, e -> true);
         SortedList<Equipo> ordenados = new SortedList<>(filtrados);
         ordenados.comparatorProperty().bind(tabla.comparatorProperty());
@@ -195,7 +193,6 @@ public class PrincipalController {
             mostrarError("No se pudo abrir el formulario: " + e.getMessage());
         }
     }
-
 
     private void cargarTabla() {
         try {
