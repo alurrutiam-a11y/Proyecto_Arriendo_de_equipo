@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FormularioController"
+      spacing="12" prefWidth="860">
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar equipo" styleClass="titulo-formulario"/>
+
+    <HBox spacing="24">
+
+        <!-- Columna izquierda: datos del equipo -->
+        <VBox spacing="10" prefWidth="460" minWidth="460">
+            <Label text="Datos generales" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="CAM-0123, DRO-0123 o ILU-0123"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Días de arriendo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDias" promptText="1 a 30" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label fx:id="lblEstado" text="Reservado" styleClass="estado-formulario"
+                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de la cámara" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Megapíxeles (MP)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMegapixeles" promptText="12 a 108" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Lente" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbLente" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del dron" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Autonomía (minutos)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAutonomia" promptText="15 a 60" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Alcance (metros)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAlcance" promptText="500 a 10000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de la iluminación" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Potencia (W)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPotencia" promptText="50 a 1000" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Incluye trípode" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTripode" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Columna derecha: cliente -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Cliente" styleClass="seccion"/>
+            <Label text="Elige un cliente ya registrado o registra uno nuevo ahora."
+                   styleClass="ayuda" wrapText="true"/>
+            <ComboBox fx:id="cbCliente" promptText="Cliente registrado (RUT - nombre)" maxWidth="Infinity"/>
+            <CheckBox fx:id="chkClienteNuevo" text="Registrar cliente nuevo"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12.345.678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button fx:id="btnGuardar" text="Guardar" defaultButton="true"
+                        styleClass="boton-primario" prefWidth="120" onAction="#onGuardar"/>
+                <Button text="Cancelar" cancelButton="true" prefWidth="100" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" styleClass="mensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.PrincipalController"
+      spacing="12" prefWidth="1100" prefHeight="640">
+
+    <!-- Encabezado -->
+    <HBox styleClass="encabezado" alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="2">
+            <Label text="Arriendo de equipos audiovisuales" styleClass="titulo"/>
+            <Label text="Producciones, eventos y proyectos personales · Viña del Mar" styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- I4: indicadores permanentes -->
+        <VBox styleClass="indicador" alignment="CENTER_LEFT">
+            <Label text="EQUIPOS REGISTRADOS" styleClass="indicador-titulo"/>
+            <Label fx:id="lblCantidad" text="0" styleClass="indicador-valor"/>
+        </VBox>
+        <VBox styleClass="indicador" alignment="CENTER_LEFT">
+            <Label text="SUMA DE COSTOS DE ARRIENDO" styleClass="indicador-titulo"/>
+            <Label fx:id="lblTotal" text="\$0" styleClass="indicador-valor"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS" styleClass="contenido">
+        <padding>
+            <Insets top="0" right="16" bottom="16" left="16"/>
+        </padding>
+
+        <!-- Búsqueda, filtro y acciones -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="txtBuscar" styleClass="campo-busqueda" prefWidth="320"
+                       promptText="Buscar por código, RUT, nombre o teléfono del cliente"/>
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cbFiltroTipo" prefWidth="150"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Nuevo equipo" styleClass="boton-primario" onAction="#onNuevo"/>
+            <Button text="Editar" onAction="#onEditar"/>
+            <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
+            <Button text="Eliminar" styleClass="boton-peligro" onAction="#onEliminar"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="290"/>
+                <TableColumn fx:id="colDias" text="Días" prefWidth="60"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colDescuento" text="Descuento" prefWidth="90"/>
+                <TableColumn fx:id="colCosto" text="Costo total" prefWidth="140"/>
+                <TableColumn fx:id="colSeguro" text="Seguro (10%)" prefWidth="140"/>
+            </columns>
+        </TableView>
+
+        <!-- Área de mensajes -->
+        <Label fx:id="lblMensaje" styleClass="mensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+    </VBox>
+</VBox>
