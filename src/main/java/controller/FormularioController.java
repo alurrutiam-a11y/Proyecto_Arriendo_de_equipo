@@ -59,6 +59,8 @@ public class FormularioController {
 
         cbLente.setItems(FXCollections.observableArrayList(Lente.values()));
 
+        chkClienteNuevo.selectedProperty().addListener((obs, anterior, actual) -> actualizarCamposCliente());
+
         actualizarCamposPorTipo();
         actualizarCamposCliente();
     }
