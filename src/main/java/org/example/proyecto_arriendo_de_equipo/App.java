@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.Objects;
+
 public class App extends Application {
 
     @Override
@@ -15,4 +17,9 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
     }
+
+    public static String hojaEstilos() {
+        return Objects.requireNonNull(App.class.getResource("css/estilos.css")).toExternalForm();
+    }
 }
+
